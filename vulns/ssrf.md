@@ -23,6 +23,8 @@ flowchart TD
   BL --> OUT
 ```
 
+> **Reading the response:** if the fetched content is returned, read it for the internal service's response (an admin page, cloud metadata). If it isn't, the signal moves out-of-band — a **Collaborator hit** proves the server made the request at all, confirming the bug even when every internal target is filtered. No hit at all = the parameter probably isn't fetched server-side; re-confirm the sink before trying filter bypasses.
+
 ## 1. Find the fetcher
 
 A parameter holding a URL or hostname: a stock check against another store, a webhook, a link preview, an avatar-from-URL. If the server goes and fetches what you put there, it's an SSRF candidate.

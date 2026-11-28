@@ -21,6 +21,8 @@ flowchart TD
   ERB --> RCE
 ```
 
+> **Reading the response:** the detect step *is* reading the response — `${7*7}` (or `{{7*7}}`) coming back as `49` means it evaluated (SSTI); coming back literally as `${7*7}` means it didn't (probably reflected XSS instead). Then `{{7*'7'}}` discriminates the engine by the number returned — `49` = Twig, `7777777` = Jinja. You're reading arithmetic to fingerprint the engine before you pick an RCE payload.
+
 ## 1. Detect — why math
 
 **Why a math probe:** `${7*7}` returns `49` only if something *evaluated* it; if it comes back literally as `${7*7}`, your input is being treated as data (not SSTI — probably reflected XSS instead). Math is unambiguous proof of evaluation.

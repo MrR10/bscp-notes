@@ -26,6 +26,8 @@ flowchart TD
   ID --> WIN
 ```
 
+> **Reading the response:** the signal is the *difference* between your request and a privileged one. A `403` or a redirect to `/login` = still blocked; a `200` carrying admin-only content (a user-management table, a different menu, another user's data) = the check was bypassed. Always diff a tampered request against your low-priv baseline — the admin content appearing is your proof, not the absence of an error.
+
 ## 1. Vertical — reach admin functions
 
 **Why "just hidden" works:** many apps only remove the *link* to `/admin` for non-admins but never re-check the role on the endpoint itself — so requesting it directly works.

@@ -22,6 +22,8 @@ flowchart TD
   SS --> WIN
 ```
 
+> **Reading the response:** you're checking whether the app *uses* your Host. Look for it reflected in the body, in a `Location`/redirect, or in a generated link, or for a behaviour change (different routing, a Collaborator hit). If a wrong Host is simply rejected with the same error every time and your value never appears anywhere, it isn't trusted here — try the override headers, and if those also change nothing, move on.
+
 ## 1. Test the trust — why first
 
 **Why:** changing the Host only matters if the app *uses* it somewhere. Change it and look for your value in the response (a link, a redirect) or a behaviour change. If a flat change is rejected by the front-end, the back-end often still trusts an override header:

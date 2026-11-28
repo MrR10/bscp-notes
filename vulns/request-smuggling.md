@@ -27,6 +27,8 @@ flowchart TD
   G -->|take a session| CAP["Capture the next user's request"]
 ```
 
+> **Reading the response:** two signals, and timing alone is weak. The first tell is a **hang/delay** on a crafted request (the back-end waiting for bytes that never arrive). But *confirm* with a **differential**: send the smuggled prefix, then a normal request, and read whether request #2 gets an anomalous response — a `404`/`400` or admin content where a plain request returns `200`. Intermittent results are normal; the differential, not the vibe, is your proof.
+
 ## 1. The mechanism — why they disagree
 
 Two headers can declare a body's length:

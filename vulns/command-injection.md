@@ -21,6 +21,8 @@ flowchart TD
   OAST --> OUT
 ```
 
+> **Reading the response:** three outcomes, three meanings. Command output in the response = in-band RCE, done. No output but a measurable delay (your `sleep`/`ping`) = blind but *confirmed* — switch to time-based or OOB exfil. No output **and** no delay = either not injectable or your separator was filtered; rotate separators before concluding it's absent. "Nothing came back" is never proof of failure on its own.
+
 ## 1. Find the sink
 
 Admin features that obviously shell out: a DNS/ping lookup, image/PDF conversion, a backup, a "check stock from supplier" call. The tell is functionality that would naturally call an external program.

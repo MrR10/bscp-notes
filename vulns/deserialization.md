@@ -21,6 +21,8 @@ flowchart TD
   PC --> RCE
 ```
 
+> **Reading the response:** before any gadget, read the *tamper* response — a deserialization error or stack trace when you flip a byte proves the blob is parsed server-side (and often leaks the stack/library). For the URLDNS probe the signal isn't in the HTTP response at all — it's the **Collaborator DNS hit**; no hit means it wasn't deserialized or didn't reach the sink, so don't invest in an RCE chain yet.
+
 ## 1. Spot & fingerprint — why the bytes give it away
 
 Serialized blobs hide in cookies, hidden fields, and tokens, and each stack has a recognisable prefix because the format is standardised:

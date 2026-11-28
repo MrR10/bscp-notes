@@ -21,6 +21,8 @@ flowchart TD
   SG -->|spawn/exec gadget| SRCE["RCE -> read the secret"]
 ```
 
+> **Reading the response:** pollution is invisible, so you read a *proxy* for it. Client-side: the browser console — `Object.prototype.test` returning your value = polluted. Server-side: a visible behaviour change — a reflected unexpected property, a changed status code, or the `json spaces` trick altering the response's whitespace. No observable change means the merge never reached the prototype; fix the source before hunting a gadget.
+
 ## 1. Client-side — why the chain matters
 
 **Why all three parts:** polluting the prototype is invisible until some code *reads* the polluted property (the gadget) and does something dangerous with it (the sink). Without a gadget+sink, you've changed a value nobody looks at.

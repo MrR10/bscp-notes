@@ -22,6 +22,8 @@ flowchart TD
   K --> C
 ```
 
+> **Reading the response:** read the cache headers first — `X-Cache: hit`/`miss`, `Age`, `Cache-Control` tell you whether a response is even cacheable (no cache = no attack). Then the critical read: send your header, then a **clean request with no header**, and check the clean response contains your value. That — a victim-shaped request receiving your payload — is the only proof that counts; your own poisoned view means nothing.
+
 ## 1. Keyed vs unkeyed — the whole concept
 
 **Why it matters:** the **cache key** decides which requests share a cached response. An **unkeyed** input isn't part of the key — so a response generated *with* your value gets stored *under the key that doesn't include it*, and served to requests that never sent it. That's the entire attack. Confirm caching first via `X-Cache: hit/miss`, `Age`, and `Cache-Control` response headers.

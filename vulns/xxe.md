@@ -23,6 +23,8 @@ flowchart TD
   XI --> OUT
 ```
 
+> **Reading the response:** in-band, read whether your entity *expanded* — the file contents appearing where your value was reflected = success; a literal `&xxe;` or an entity error = inline external entities are disabled, so move to the out-of-band DTD. For blind/OOB the signal is the **Collaborator hit** carrying the file, not the HTTP body. An error that leaks the file is its own win (error-based).
+
 ## 1. Find XML input — including hidden XML
 
 The obvious cases are SOAP, a stock-check, a file import. The non-obvious one worth trying: a **JSON endpoint that also accepts XML** if you change `Content-Type: application/xml` and send an XML body — many frameworks parse both. Office docs and SVG uploads are XML too.

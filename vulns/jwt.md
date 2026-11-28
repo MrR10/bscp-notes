@@ -26,6 +26,8 @@ flowchart TD
   CONF --> WIN
 ```
 
+> **Reading the response:** the whole first test is binary — tamper a claim, keep the signature, resend, and read **accepted vs rejected**. Accepted (you reach the protected page, no error) = the signature isn't verified and you're done. Rejected (`401`/redirect) = it *is* verified, so the response just told you to attack the **key** instead (alg:none, weak secret, header injection). Every later forgery is judged the same way: did the token get accepted?
+
 ## 1. Signature not verified / alg:none — why they work
 
 **Not verified:** some apps base64-decode the payload and trust it without checking the signature at all — so editing `"role":"admin"` just works. **alg:none:** the JWT spec includes a "no signature" algorithm; a server that honours it accepts an *unsigned* token you fully control.
