@@ -49,6 +49,8 @@ The three stages are a **staircase** — you can't reach `/admin` without a user
 - [**The BSCP mindset & method**](methodology/mindset.md) — how to think across the three stages, read responses, and the stuck-protocol (**start here**)
 - [Recon — map before you attack](methodology/recon.md)
 - [Exam strategy — time budget, tooling, common mistakes](methodology/exam-strategy.md)
+- [Burp & exam prep](setup/burp-prep.md) — extensions, settings, provided wordlists/cheat-sheet, pre-exam checklist
+- [Per-app tracking template](reporting/tracking-template.md) — keep the three-stage chain and your credentials straight (doubles as a writeup skeleton)
 - [**Worked solve — the mindset in motion**](walkthrough/example-solve.md) — a full fictional app, recon → user → admin → reading the secret, narrated
 
 ### Stage 1 — Foothold (get any user account)
