@@ -4,7 +4,7 @@
 
 ![Focus](https://img.shields.io/badge/exam-BSCP-orange) ![Tooling](https://img.shields.io/badge/tooling-Burp%20Suite%20Pro-ff6633) ![Format](https://img.shields.io/badge/notes-Markdown%20%2B%20Mermaid-informational)
 
-These are structured study notes for the BSCP. The idea is simple: **don't memorise payloads, navigate decisions.** You read the signal the app gives you, follow the branch to the right vulnerability class, then open that class's page for the full walkthrough. Every page is built the same way — *the one rule → a decision tree → a step-by-step method → troubleshooting → a payload quick-reference.*
+These are structured study notes for the BSCP. The idea is simple: **don't memorise payloads, navigate decisions.** You read the signal the app gives you, follow the branch to the right vulnerability class, then open that class's page. Every page is built to *teach*, not just list — *why the bug exists → the one rule → a decision tree → the method with the reasoning → how to read the response → failure modes.*
 
 ---
 
@@ -39,13 +39,17 @@ The three stages are a **staircase** — you can't reach `/admin` without a user
 
 > **Classes aren't locked to a stage.** SQLi might be your Stage-1 foothold *or* your Stage-3 file read; XSS can take a user in Stage 1 or the admin in Stage 2. The groupings below show where each class most often earns its keep — not a rule.
 
+> **Read [The BSCP mindset & method](methodology/mindset.md) first.** It's the heart of this repo — how to *think* across the three stages, how to read a response instead of spraying payloads, and the stuck-protocol for when you hit a wall. Every other page is detail underneath it. Then see the [worked solve](walkthrough/example-solve.md) to watch the method chain all three stages.
+
 ---
 
 ## Contents
 
 ### Methodology
-- [Recon — before you attack anything](methodology/recon.md)
-- [Exam strategy — golden tips, common mistakes, time budget](methodology/exam-strategy.md)
+- [**The BSCP mindset & method**](methodology/mindset.md) — how to think across the three stages, read responses, and the stuck-protocol (**start here**)
+- [Recon — map before you attack](methodology/recon.md)
+- [Exam strategy — time budget, tooling, common mistakes](methodology/exam-strategy.md)
+- [**Worked solve — the mindset in motion**](walkthrough/example-solve.md) — a full fictional app, recon → user → admin → reading the secret, narrated
 
 ### Stage 1 — Foothold (get any user account)
 - [Cross-Site Scripting (XSS)](vulns/xss.md)
