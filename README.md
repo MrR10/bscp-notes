@@ -2,7 +2,9 @@
 
 > A decision-driven methodology for the **Burp Suite Certified Practitioner (BSCP)** exam — recon, a per-stage decision map, and a deep-dive walkthrough for every major web-vulnerability class.
 
-![Focus](https://img.shields.io/badge/exam-BSCP-orange) ![Tooling](https://img.shields.io/badge/tooling-Burp%20Suite%20Pro-ff6633) ![Format](https://img.shields.io/badge/notes-Markdown%20%2B%20Mermaid-informational)
+[![Docs](https://img.shields.io/badge/docs-online-2ea44f?logo=readthedocs&logoColor=white)](https://mrr10.github.io/bscp-notes/) ![Focus](https://img.shields.io/badge/exam-BSCP-orange) ![Tooling](https://img.shields.io/badge/tooling-Burp%20Suite%20Pro-ff6633) ![License](https://img.shields.io/github/license/MrR10/bscp-notes?color=blue) ![Last commit](https://img.shields.io/github/last-commit/MrR10/bscp-notes)
+
+> 📖 **Read these notes as a searchable site → [mrr10.github.io/bscp-notes](https://mrr10.github.io/bscp-notes/)** — instant search, dark mode, all 17 vulnerability playbooks.
 
 These are structured study notes for the BSCP. The idea is simple: **don't memorise payloads, navigate decisions.** You read the signal the app gives you, follow the branch to the right vulnerability class, then open that class's page. Every page is built to *teach*, not just list — *why the bug exists → the one rule → a decision tree → the method with the reasoning → how to read the response → failure modes.*
 
@@ -52,6 +54,7 @@ The three stages are a **staircase** — you can't reach `/admin` without a user
 - [Burp & exam prep](setup/burp-prep.md) — extensions, settings, provided wordlists/cheat-sheet, pre-exam checklist
 - [Per-app tracking template](reporting/tracking-template.md) — keep the three-stage chain and your credentials straight (doubles as a writeup skeleton)
 - [**Worked solve — the mindset in motion**](walkthrough/example-solve.md) — a full fictional app, recon → user → admin → reading the secret, narrated
+- [**References & further reading**](references/external-resources.md) — PortSwigger Academy per vulnerability class, plus HackTricks, PayloadsAllTheThings, and the botesjuan study guide
 
 ### Stage 1 — Foothold (get any user account)
 - [Cross-Site Scripting (XSS)](vulns/xss.md)
@@ -93,6 +96,8 @@ Every payload in these notes is a **context template** — identify the exact co
 ---
 
 ## References
+
+📚 Full categorised list: **[References & further reading](references/external-resources.md)** — PortSwigger Academy linked per vulnerability class, plus the key external guides.
 
 - [PortSwigger Web Security Academy — all labs](https://portswigger.net/web-security/all-labs)
 - [BSCP — how to prepare & exam hints](https://portswigger.net/web-security/certification/how-to-prepare)
