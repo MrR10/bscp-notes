@@ -1,0 +1,106 @@
+site_name: BSCP Notes
+site_description: A methodology playbook and per-class vulnerability deep-dives for the Burp Suite Certified Practitioner (BSCP) exam.
+site_author: MrR10
+site_url: https://mrr10.github.io/bscp-notes/
+repo_url: https://github.com/MrR10/bscp-notes
+repo_name: MrR10/bscp-notes
+copyright: "&copy; MrR10 — study aid. The BSCP exam bans AI/LLM assistance; use these notes to learn, not during the exam."
+
+# Build from a clean export of the repo so the real layout is never touched:
+#   rm -rf _docs && mkdir _docs && git archive HEAD | tar -x -C _docs
+docs_dir: _docs
+site_dir: _site
+exclude_docs: |
+  *.py
+  LICENSE
+  mkdocs.yml
+
+theme:
+  name: material
+  language: en
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - navigation.tracking
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/MrR10
+  generator: false
+
+nav:
+  - Home: README.md
+  - Methodology:
+      - The BSCP mindset: methodology/mindset.md
+      - Recon: methodology/recon.md
+      - Exam strategy: methodology/exam-strategy.md
+  - Vulnerability playbooks:
+      - Access control / IDOR: vulns/access-control.md
+      - Authentication: vulns/authentication.md
+      - SQL injection: vulns/sql-injection.md
+      - XSS: vulns/xss.md
+      - CSRF: vulns/csrf.md
+      - SSRF: vulns/ssrf.md
+      - XXE: vulns/xxe.md
+      - SSTI: vulns/ssti.md
+      - OS command injection: vulns/command-injection.md
+      - Path traversal: vulns/path-traversal.md
+      - Insecure deserialization: vulns/deserialization.md
+      - HTTP request smuggling: vulns/request-smuggling.md
+      - Prototype pollution: vulns/prototype-pollution.md
+      - JWT attacks: vulns/jwt.md
+      - API / GraphQL / CORS: vulns/api-graphql-cors.md
+      - Host header attacks: vulns/host-header.md
+      - Web cache poisoning: vulns/web-cache-poisoning.md
+  - Walkthrough: walkthrough/example-solve.md
+  - Reporting: reporting/tracking-template.md
+  - Setup: setup/burp-prep.md
